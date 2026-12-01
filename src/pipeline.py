@@ -179,7 +179,7 @@ class HMM:
             return np.array([], dtype=int)
         lA, lB = np.log(self.A), np.log(self.B)
         delta = np.log(self.pi) + lB[:, x[0]]
-        back = np.zeros((T, self.K), dtype=int)
+        back = np.zeros((T, self.K), dtype=int) #back est la matrice de rétro-pointeurs qui mémorisera les choix optimaux.
         for t in range(1, T):
             scores = delta[:, None] + lA                   # scores[i, j] : venir de i pour aller en j
             back[t] = scores.argmax(axis=0)
